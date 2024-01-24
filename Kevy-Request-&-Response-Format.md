@@ -11,13 +11,12 @@
   - `#c:set`: set command
   - `#s:hello`: a string with value hello, in this case, it's a key of the set command
   - `#s:world`: a string with value world
+- THere are 2 special derectives used for signal.
 
 # Derectives overview list
 - `#<len>c`: Command, where len is the string's length.
 - `#<len>s`: String, where len is the string's length.
 - `#<len>e`: Error, where len is the error's length.
-- `#?`: Request ID. Used for async request.
-- `#!`: Response for a given request ID. Used for async response.
 - `#b`: Boolean
 - `#n`: Number - 128bit (i128)
 - `#d`: Decimal - 64bit (f64)
@@ -28,15 +27,57 @@
 - `#le-b`: List element, bool type
 - `#le-n`: List element, num type
 - `#le-?`: Nil type
+- `#?`: Request ID. Used for async request.
+- `#!`: Response for a given request ID. Used for async response.
+- `?`: Request signal - Special derective
+- `!`: Response signal - Special derective
 
-# Data Types
+# Derectives
 ## Command
 ```
-#c:<command_name>\r\n
+#<len>c:<command_name>\r\n
 ```
 - Tell the Kevy server which command you want the server to do
 - The commane name is case-insensitive
 - Command name cannot have space in it
+- `len` is a required argument for command derective, it tells the client how big a command is.
+- Maximum `len`'s value is 10 and it cannot be lower than 1.
+
+## String
+```
+#<len>s:<value>\r\n
+```
+- String value
+- Used in Kevy request / response.
+- The value is case-sensitive
+- Unicode is supported for string value
+- `len` is a required argument for string, it tells the server/client how big a string is.
+- `len` value must be greater than 1.
+- `len` maximum value by default is 134,217,728; which is 128MB. You can increase this limit by using the builder or config file.
+
+## Error
+```
+#<len>e:<value>\r\n
+```
+- Error value
+- You cannot use this derective directly. The request will be rejected by server immediately.
+- This directive is used by server to return an error to client.
+- `len` is a required argument for string, it tells the client how big a string is.
+- `len` value must be greater than 1.
+- `len` maximum value by default is 134,217,728; which is 128MB. You can increase this limit by using the builder or config file.
+- CAUTION: If you set the len limit too big, your computer might crash.
+
+## Boolean
+```
+#b:[0|1]\r\n
+```
+- Boolean value
+- Used in Kevy response. If your request is sent with this derective, it will be rejected.
+- Boolean value only has 1 byte.
+  - 1 - true / ok
+  - 0 - false / not ok
+  - other value - invalid value
+- Usually, this derective will go with Error derective
 
 # Kevy Request Format
 ```

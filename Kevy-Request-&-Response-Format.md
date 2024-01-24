@@ -14,24 +14,24 @@
 - THere are 2 special directives used for signal and 1 special derective for nil value. THese directives will not come with a value.
 
 # Directives Index
-- `#<len>c`: Command, where len is the string's length.
-- `#<len>s`: String, where len is the string's length.
-- `#<len>e`: Error, where len is the error's length.
-- `#b`: Boolean
-- `#n`: Number - 128bit (i128)
-- `#d`: Decimal - 64bit (f64)
-- `#_`: Nil value - Special directive
-- `#l`: List
-- `#le-<len>s`: List element, string type
-- `#le-<len>e`: List element, error type
-- `#le-b`: List element, bool type
-- `#le-n`: List element, num type
-- `#le-d`: List element, decimal type
-- `#le-_`: Nil type
-- `#?`: Request ID. Used for async request.
-- `#!`: Response for a given request ID. Used for async response.
-- `?`: Request signal - Special directive
-- `!`: Response signal - Special directive
+- [`#<len>c`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#command): Command, where len is the string's length.
+- [`#<len>s`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#string): String, where len is the string's length.
+- [`#<len>e`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#error): Error, where len is the error's length.
+- [`#b`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#boolean): Boolean
+- [`#n`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#number): Number - 128bit (i128)
+- [`#d`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#decimal): Decimal - 64bit (f64)
+- [`#_`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#nil): Nil value - Special directive
+- [`#l`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#list): List
+- [`#le-<len>s`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#string-1): List element, string type
+- [`#le-<len>e`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#error-1): List element, error type
+- [`#le-b`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#boolean-1): List element, bool type
+- [`#le-n`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#number-1): List element, num type
+- [`#le-d`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#decimal-1): List element, decimal type
+- [`#le-_`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#nil-1): Nil type
+- [`#?`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#kevy-response-for-sync-request): Request ID. Used for async request.
+- [`#!`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#kevy-response-for-sync-request): Response for a given request ID. Used for async response.
+- [`?`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#kevy-request-format): Request signal - Special directive
+- [`!`](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#kevy-response): Response signal - Special directive
 
 # Directives
 ## Command
@@ -121,42 +121,42 @@
 #l:<element>\r\n
 #le-<len>s:<value>\r\n
 ```
-- Similar to [string]
+- Check [String](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#string)
 
 ### Error
 ```
 #l:<element>\r\n
 #le-<len>e:<value>\r\n
 ```
-- Similar to [error]
+- Check [Error](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#error)
 
 ### Boolean
 ```
 #l:<element>\r\n
 #le-b:[0|1]\r\n
 ```
-- Similar to [boolean]
+- Check [boolean](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#boolean)
 
 ### Number
 ```
 #l:<element>\r\n
 #le-n:<value>\r\n
 ```
-- Similar to [Number]
+- Check [Number](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#number)
 
 ### Decimal
 ```
 #l:<element>\r\n
 #le-d:<value>\r\n
 ```
-- Similar to [Decimal]
+- Check [Decimal](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#decimal)
 
 ### Nil
 ```
 #l:<element>\r\n
 #le-_\r\n
 ```
-- Similar to [Nil]
+- Check [Nil](https://github.com/longhoang0304/kevy-phnx/wiki/Kevy-Request-&-Response-Format#nil)
 
 # Kevy Request Format
 ```

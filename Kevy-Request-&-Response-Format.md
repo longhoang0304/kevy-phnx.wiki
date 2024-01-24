@@ -11,22 +11,23 @@
   - `#c:set`: set command
   - `#s:hello`: a string with value hello, in this case, it's a key of the set command
   - `#s:world`: a string with value world
-- THere are 2 special directives used for signal.
+- THere are 2 special directives used for signal and 1 special derective for nil value. THese directives will not come with a value.
 
-# Directives overview list
+# Directives Index
 - `#<len>c`: Command, where len is the string's length.
 - `#<len>s`: String, where len is the string's length.
 - `#<len>e`: Error, where len is the error's length.
 - `#b`: Boolean
 - `#n`: Number - 128bit (i128)
 - `#d`: Decimal - 64bit (f64)
-- `#?`: Nil value.
-- `#<elements>l`: List, where element is the number of elements in the list. Element in the list can have mixed type. You cannot have list in list.
+- `#_`: Nil value - Special directive
+- `#l`: List
 - `#le-<len>s`: List element, string type
 - `#le-<len>e`: List element, error type
 - `#le-b`: List element, bool type
 - `#le-n`: List element, num type
-- `#le-?`: Nil type
+- `#le-d`: List element, decimal type
+- `#le-_`: Nil type
 - `#?`: Request ID. Used for async request.
 - `#!`: Response for a given request ID. Used for async response.
 - `?`: Request signal - Special directive
@@ -47,7 +48,7 @@
 ```
 #<len>s:<value>\r\n
 ```
-- String value
+- String type
 - Used in Kevy request / response.
 - The value is case-sensitive
 - Unicode is supported for string value
@@ -59,7 +60,7 @@
 ```
 #<len>e:<value>\r\n
 ```
-- Error value
+- Error type
 - You cannot use this directive directly. The request will be rejected by server immediately.
 - This directive is used by server to return an error to client.
 - `len` is a required argument for string, it tells the client how big a string is.
@@ -71,13 +72,91 @@
 ```
 #b:[0|1]\r\n
 ```
-- Boolean value
+- Boolean type
 - Used in Kevy response. If your request is sent with this directive, it will be rejected.
 - Boolean value only has 1 byte.
   - 1 - true / ok
   - 0 - false / not ok
   - other value - invalid value
 - Usually, this directive will go with Error directive
+
+## Number
+```
+#n:<value>\r\n
+```
+- Number type
+- Used in Kevy request/response
+- Number value has 16 byte or 128 bits
+- Number type is a _signed_ type
+
+## Decimal
+```
+#d:<value>\r\n
+```
+- Decimal number type
+- Used in Kevy request/response
+- Decimal value has 8 byte or 64 bits
+- Decimal value has double-precision
+
+## Nil
+```
+#_\r\n
+```
+- Represent nil value
+- Used in Kevy response
+
+## List
+```
+#l:<element>\r\n
+```
+- Start of a list type
+- Must be followed by a number of elements in a list
+- Used in Kevy request/response
+- Right after list directive, it must be list-element directive `#le-<xx>`
+- Otherwise, it will be considered as an invalid request/response
+
+## List Element
+### String
+```
+#l:<element>\r\n
+#le-<len>s:<value>\r\n
+```
+- Similar to [string]
+
+### Error
+```
+#l:<element>\r\n
+#le-<len>e:<value>\r\n
+```
+- Similar to [error]
+
+### Boolean
+```
+#l:<element>\r\n
+#le-b:[0|1]\r\n
+```
+- Similar to [boolean]
+
+### Number
+```
+#l:<element>\r\n
+#le-n:<value>\r\n
+```
+- Similar to [Number]
+
+### Decimal
+```
+#l:<element>\r\n
+#le-d:<value>\r\n
+```
+- Similar to [Decimal]
+
+### Nil
+```
+#l:<element>\r\n
+#le-_\r\n
+```
+- Similar to [Nil]
 
 # Kevy Request Format
 ```

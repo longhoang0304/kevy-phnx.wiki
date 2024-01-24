@@ -1,7 +1,7 @@
 # Overview
 - Kevy format is in a key-value pair.
 - The key is also called directive
-- All the directives start with hash sign `#` and followed by derective type.
+- All the directives start with hash sign `#` and followed by directive type.
 - Example:
   - `#c`: is the directive to specify a kevy command
   - `#s`: is the directive for string value
@@ -11,9 +11,9 @@
   - `#c:set`: set command
   - `#s:hello`: a string with value hello, in this case, it's a key of the set command
   - `#s:world`: a string with value world
-- THere are 2 special derectives used for signal.
+- THere are 2 special directives used for signal.
 
-# Derectives overview list
+# Directives overview list
 - `#<len>c`: Command, where len is the string's length.
 - `#<len>s`: String, where len is the string's length.
 - `#<len>e`: Error, where len is the error's length.
@@ -29,10 +29,10 @@
 - `#le-?`: Nil type
 - `#?`: Request ID. Used for async request.
 - `#!`: Response for a given request ID. Used for async response.
-- `?`: Request signal - Special derective
-- `!`: Response signal - Special derective
+- `?`: Request signal - Special directive
+- `!`: Response signal - Special directive
 
-# Derectives
+# Directives
 ## Command
 ```
 #<len>c:<command_name>\r\n
@@ -40,7 +40,7 @@
 - Tell the Kevy server which command you want the server to do
 - The commane name is case-insensitive
 - Command name cannot have space in it
-- `len` is a required argument for command derective, it tells the client how big a command is.
+- `len` is a required argument for command directive, it tells the client how big a command is.
 - Maximum `len`'s value is 10 and it cannot be lower than 1.
 
 ## String
@@ -60,7 +60,7 @@
 #<len>e:<value>\r\n
 ```
 - Error value
-- You cannot use this derective directly. The request will be rejected by server immediately.
+- You cannot use this directive directly. The request will be rejected by server immediately.
 - This directive is used by server to return an error to client.
 - `len` is a required argument for string, it tells the client how big a string is.
 - `len` value must be greater than 1.
@@ -72,12 +72,12 @@
 #b:[0|1]\r\n
 ```
 - Boolean value
-- Used in Kevy response. If your request is sent with this derective, it will be rejected.
+- Used in Kevy response. If your request is sent with this directive, it will be rejected.
 - Boolean value only has 1 byte.
   - 1 - true / ok
   - 0 - false / not ok
   - other value - invalid value
-- Usually, this derective will go with Error derective
+- Usually, this directive will go with Error directive
 
 # Kevy Request Format
 ```
@@ -88,13 +88,13 @@
 ```
 - Every Kevy request must start with question mark `?` and followed by `\r\n`, which is known as a request signal.
 - If the request signal is not found, Kevy will reject this request and return an error: `INVALID REQUEST`.
-- After the request signal, it must be followed by command derective `#c`.
+- After the request signal, it must be followed by command directive `#c`.
 - Then, the request will be followed by required arguments of the given command.
 
 # Kevy Response
 - Every Kevy response must start with exclamation mark `!` a.k.a Response Signal.
 - If the response signal is not found, Kevy will reject this response and return an error: `INVALID RESPONSE`.
-- Unlike Kevy Request, Kevy Response will not be followed by command derective.
+- Unlike Kevy Request, Kevy Response will not be followed by command directive.
 - However, there are 2 cases for Kevy Response
 
 ## Kevy Response For Sync Request
@@ -118,5 +118,5 @@
 
 ```
 - You will receive 2 responses from the server:
-- The first one will contain derective `#?` right after the command derective. It shows you the request id, you should keep it to get value later.
-- THe second one will contain derective `#!` - response for request id derective. Use this ID and the previous ID to get your response.
+- The first one will contain directive `#?` right after the command directive. It shows you the request id, you should keep it to get value later.
+- THe second one will contain directive `#!` - response for request id directive. Use this ID and the previous ID to get your response.
